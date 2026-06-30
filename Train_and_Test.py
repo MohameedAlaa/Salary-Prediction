@@ -6,7 +6,7 @@
 # %%
 """
 End-to-End ML Pipeline — Salary Dataset (Improved)"""
-%matplotlib inline
+
 import warnings
 warnings.filterwarnings("ignore")
 
