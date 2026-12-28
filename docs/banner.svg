@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="Salary Prediction — Quantitative ML Regression Analytics Banner">
+  <defs>
+    <clipPath id="outer-clip">
+      <rect x="1" y="1" width="1278" height="358" rx="20"/>
+    </clipPath>
+
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050b11"/>
+      <stop offset="55%" stop-color="#081421"/>
+      <stop offset="100%" stop-color="#061019"/>
+    </linearGradient>
+
+    <linearGradient id="border-sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+      <stop offset="40%" stop-color="#1e3a52" stop-opacity="0.35"/>
+      <stop offset="75%" stop-color="#f59e0b" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.4"/>
+    </linearGradient>
+
+    <radialGradient id="cyan-orb" cx="76%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#0891b2" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#060c12" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="amber-orb" cx="22%" cy="88%" r="36%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#060c12" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="curve-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="55%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+
+    <linearGradient id="band-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#22d3ee" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.18"/>
+    </linearGradient>
+
+    <linearGradient id="area-under" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <linearGradient id="title-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+
+    <filter id="glow-cyan" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="glow-soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <pattern id="grid-bg" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#163047" stroke-width="0.6" stroke-opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+
+    @keyframes flowCurve {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -120; }
+    }
+    @keyframes pulseBand {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+    @keyframes nodePulseA {
+      0%, 100% { opacity: 0.95; r: 4.5; }
+      50% { opacity: 0.55; r: 3.3; }
+    }
+    @keyframes nodePulseB {
+      0%, 100% { opacity: 0.6; r: 3.5; }
+      50% { opacity: 1; r: 5; }
+    }
+    @keyframes scanVert {
+      0%, 100% { transform: translateX(0px); opacity: 0.45; }
+      50% { transform: translateX(350px); opacity: 0.75; }
+    }
+    @keyframes haloBeat {
+      0%, 100% { opacity: 0.35; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.22); }
+    }
+
+    .curve-stream { stroke-dasharray: 18 10; animation: flowCurve 4.5s linear infinite; }
+    .conf-band { animation: pulseBand 5s ease-in-out infinite; }
+    .node-a { animation: nodePulseA 3.4s ease-in-out infinite; }
+    .node-b { animation: nodePulseB 4.1s ease-in-out infinite; }
+    .scan-line { animation: scanVert 9s ease-in-out infinite; }
+    .focal-halo { transform-box: fill-box; transform-origin: center; animation: haloBeat 3.2s ease-in-out infinite; }
+  </style>
+
+  <g clip-path="url(#outer-clip)">
+    <!-- Base Canvas -->
+    <rect x="0" y="0" width="1280" height="360" fill="url(#bg-grad)"/>
+    <rect x="0" y="0" width="1280" height="360" fill="url(#grid-bg)"/>
+    <rect x="0" y="0" width="1280" height="360" fill="url(#cyan-orb)"/>
+    <rect x="0" y="0" width="1280" height="360" fill="url(#amber-orb)"/>
+
+    <!-- Subtle top telemetry accent line -->
+    <rect x="64" y="34" width="140" height="2" rx="1" fill="url(#title-accent)" opacity="0.85"/>
+
+    <!-- LEFT TYPOGRAPHY ZONE -->
+    <g>
+      <!-- Eyebrow pill -->
+      <rect x="64" y="54" width="292" height="28" rx="14" fill="#0d2233" stroke="#22d3ee" stroke-opacity="0.38" stroke-width="1"/>
+      <circle cx="81" cy="68" r="3.5" fill="#22d3ee" filter="url(#glow-soft)"/>
+      <text x="94" y="72.5" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.5" fill="#7dd3fc">QUANTITATIVE COMPENSATION ML</text>
+
+      <!-- Main Title -->
+      <text x="64" y="144" class="sans" font-size="52" font-weight="800" letter-spacing="-1.2" fill="#f8fafc">Salary <tspan fill="url(#title-accent)">Prediction</tspan></text>
+
+      <!-- Subtitle -->
+      <text x="66" y="182" class="sans" font-size="17" font-weight="400" fill="#94a3b8">End-to-end XGBoost regression pipeline on 100K records</text>
+      <text x="66" y="207" class="sans" font-size="17" font-weight="400" fill="#94a3b8">with confidence bands &amp; multi-LLM CV resume parsing.</text>
+
+      <!-- Divider rule -->
+      <line x1="66" y1="238" x2="688" y2="238" stroke="#21425e" stroke-width="1"/>
+
+      <!-- Metric Pills Row -->
+      <g transform="translate(64, 260)">
+        <!-- Pill 1 -->
+        <rect x="0" y="0" width="150" height="52" rx="10" fill="#0a1929" stroke="#22d3ee" stroke-opacity="0.36" stroke-width="1"/>
+        <text x="16" y="20" class="mono" font-size="10" letter-spacing="1.2" fill="#82a0bc">XGBOOST TEST R²</text>
+        <text x="16" y="40" class="mono" font-size="18" font-weight="700" fill="#22d3ee">0.9223</text>
+
+        <!-- Pill 2 -->
+        <rect x="164" y="0" width="152" height="52" rx="10" fill="#0a1929" stroke="#f59e0b" stroke-opacity="0.36" stroke-width="1"/>
+        <text x="180" y="20" class="mono" font-size="10" letter-spacing="1.2" fill="#82a0bc">HELD-OUT MAE</text>
+        <text x="180" y="40" class="mono" font-size="18" font-weight="700" fill="#fbbf24">9,411</text>
+
+        <!-- Pill 3 -->
+        <rect x="330" y="0" width="144" height="52" rx="10" fill="#0a1929" stroke="#34d399" stroke-opacity="0.34" stroke-width="1"/>
+        <text x="346" y="20" class="mono" font-size="10" letter-spacing="1.2" fill="#82a0bc">JOB TITLES</text>
+        <text x="346" y="40" class="mono" font-size="18" font-weight="700" fill="#34d399">206 Roles</text>
+
+        <!-- Pill 4 -->
+        <rect x="488" y="0" width="136" height="52" rx="10" fill="#0a1929" stroke="#38bdf8" stroke-opacity="0.32" stroke-width="1"/>
+        <text x="504" y="20" class="mono" font-size="10" letter-spacing="1.2" fill="#82a0bc">DATASET</text>
+        <text x="504" y="40" class="mono" font-size="18" font-weight="700" fill="#e2e8f0">100K Rows</text>
+      </g>
+    </g>
+
+    <!-- RIGHT ANALYTICS CHART VIEWPORT -->
+    <g transform="translate(728, 38)">
+      <!-- Glass Card Frame -->
+      <rect x="0" y="0" width="492" height="284" rx="16" fill="#07131f" fill-opacity="0.88" stroke="#1e3c56" stroke-width="1.2"/>
+
+      <!-- Card Header Bar -->
+      <rect x="0" y="0" width="492" height="40" rx="16" fill="#0b1d2e"/>
+      <rect x="0" y="24" width="492" height="16" fill="#0b1d2e"/>
+      <line x1="0" y1="40" x2="492" y2="40" stroke="#1a344c" stroke-width="1"/>
+
+      <circle cx="22" cy="20" r="4" fill="#22d3ee"/>
+      <circle cx="36" cy="20" r="4" fill="#fbbf24" opacity="0.75"/>
+      <circle cx="50" cy="20" r="4" fill="#34d399" opacity="0.6"/>
+      <text x="68" y="24" class="mono" font-size="11" letter-spacing="1.1" fill="#94a3b8">REGRESSION MANIFOLD · ±1 MAE BAND</text>
+
+      <!-- Live pill on card top-right -->
+      <rect x="372" y="10" width="104" height="20" rx="10" fill="#0e2a3d" stroke="#22d3ee" stroke-opacity="0.4" stroke-width="1"/>
+      <text x="424" y="23.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#22d3ee">R² 0.922</text>
+
+      <!-- Chart Grid & Axes -->
+      <g stroke="#163047" stroke-width="1">
+        <line x1="62" y1="72" x2="466" y2="72" stroke-dasharray="3 4"/>
+        <line x1="62" y1="118" x2="466" y2="118" stroke-dasharray="3 4"/>
+        <line x1="62" y1="164" x2="466" y2="164" stroke-dasharray="3 4"/>
+        <line x1="62" y1="210" x2="466" y2="210" stroke-dasharray="3 4"/>
+        <line x1="62" y1="246" x2="466" y2="246" stroke="#234868"/>
+        <line x1="62" y1="56" x2="62" y2="246" stroke="#234868"/>
+      </g>
+
+      <!-- Y-Axis Labels -->
+      <g class="mono" font-size="10" fill="#64748b" text-anchor="end">
+        <text x="54" y="75">260k</text>
+        <text x="54" y="121">190k</text>
+        <text x="54" y="167">120k</text>
+        <text x="54" y="213">50k</text>
+      </g>
+
+      <!-- X-Axis Labels -->
+      <g class="mono" font-size="10" fill="#64748b" text-anchor="middle">
+        <text x="86" y="264">0y</text>
+        <text x="176" y="264">5y</text>
+        <text x="266" y="264">10y</text>
+        <text x="356" y="264">15y</text>
+        <text x="444" y="264">22y</text>
+      </g>
+
+      <!-- Vertical Scanning Cursor -->
+      <line x1="90" y1="58" x2="90" y2="245" stroke="#22d3ee" stroke-width="1" stroke-dasharray="2 3" class="scan-line"/>
+
+      <!-- Area under regression curve -->
+      <path d="M 74 226 C 145 212, 200 176, 268 148 C 330 122, 390 96, 456 76 L 456 246 L 74 246 Z" fill="url(#area-under)"/>
+
+      <!-- Percentile Confidence Band (±1 MAE Ribbon) -->
+      <path class="conf-band" d="M 74 206 C 145 191, 200 155, 268 128 C 330 102, 390 76, 456 58 L 456 96 C 390 116, 330 144, 268 168 C 200 196, 145 230, 74 242 Z" fill="url(#band-grad)"/>
+      <path d="M 74 206 C 145 191, 200 155, 268 128 C 330 102, 390 76, 456 58" fill="none" stroke="#22d3ee" stroke-width="1" stroke-opacity="0.38" stroke-dasharray="4 4"/>
+      <path d="M 74 242 C 145 230, 200 196, 268 168 C 330 144, 390 116, 456 96" fill="none" stroke="#22d3ee" stroke-width="1" stroke-opacity="0.38" stroke-dasharray="4 4"/>
+
+      <!-- Main Glowing Regression Curve -->
+      <path d="M 74 226 C 145 212, 200 176, 268 148 C 330 122, 390 96, 456 76" fill="none" stroke="url(#curve-grad)" stroke-width="3.2" stroke-linecap="round" filter="url(#glow-cyan)"/>
+      <!-- Animated Energy Pulse along Curve -->
+      <path class="curve-stream" d="M 74 226 C 145 212, 200 176, 268 148 C 330 122, 390 96, 456 76" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-opacity="0.72" stroke-linecap="round"/>
+
+      <!-- Scatter Data Nodes (Cyan & Amber) -->
+      <g>
+        <circle cx="96" cy="224" r="3.2" fill="#22d3ee" opacity="0.75"/>
+        <circle cx="122" cy="204" r="3.8" fill="#fbbf24" class="node-a"/>
+        <circle cx="148" cy="212" r="3.0" fill="#22d3ee" opacity="0.8"/>
+        <circle cx="176" cy="186" r="4.2" fill="#22d3ee" class="node-b"/>
+        <circle cx="204" cy="192" r="3.4" fill="#fbbf24" opacity="0.82"/>
+        <circle cx="232" cy="158" r="3.8" fill="#34d399" class="node-a"/>
+        <circle cx="264" cy="150" r="4.4" fill="#22d3ee" filter="url(#glow-soft)"/>
+        <circle cx="294" cy="128" r="3.6" fill="#fbbf24" class="node-b"/>
+        <circle cx="322" cy="140" r="3.2" fill="#22d3ee" opacity="0.78"/>
+        <circle cx="352" cy="112" r="4.5" fill="#fbbf24" filter="url(#glow-soft)" class="node-a"/>
+        <circle cx="384" cy="118" r="3.3" fill="#34d399" opacity="0.85"/>
+        <circle cx="412" cy="88" r="4.0" fill="#22d3ee" class="node-b"/>
+        <circle cx="442" cy="82" r="4.2" fill="#fbbf24" filter="url(#glow-soft)"/>
+      </g>
+
+      <!-- Highlighted Prediction Focus Point -->
+      <circle cx="352" cy="112" r="11" fill="none" stroke="#fbbf24" stroke-width="1.4" class="focal-halo"/>
+      <circle cx="352" cy="112" r="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+
+      <!-- Mini Percentile Bar Legend inside bottom-right of chart -->
+      <rect x="274" y="198" width="196" height="38" rx="8" fill="#081827" fill-opacity="0.92" stroke="#1e3d59" stroke-width="1"/>
+      <text x="286" y="213" class="mono" font-size="9.5" letter-spacing="0.8" fill="#94a3b8">PERCENTILE BAND · 78TH</text>
+      <rect x="286" y="221" width="172" height="5" rx="2.5" fill="#132c42"/>
+      <rect x="286" y="221" width="134" height="5" rx="2.5" fill="url(#title-accent)"/>
+    </g>
+  </g>
+
+  <!-- Crisp Outer Rounded Border (GitHub Light & Dark Safe) -->
+  <rect x="1" y="1" width="1278" height="358" rx="20" fill="none" stroke="url(#border-sheen)" stroke-width="1.5"/>
+</svg>
