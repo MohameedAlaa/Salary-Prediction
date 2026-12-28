@@ -11,7 +11,10 @@ import re
 import numpy as np
 import joblib
 import streamlit as st
+from html import escape
 from pathlib import Path
+
+from cv_reader import read_cv
 
 # ── Load .env ──────────────────────────────────────────────────
 _env_path = Path(__file__).parent / ".env"
@@ -225,6 +228,7 @@ def _retrain_and_save(base: Path):
         "test_rmse": round(float(np.sqrt(mean_squared_error(y_te, yp))), 2),
         "test_mae":  round(float(mean_absolute_error(y_te, yp)), 2),
         "n_train_rows": len(df),
+        "salary_percentiles": np.percentile(df["Salary"], range(101)).tolist(),
     }
     base.mkdir(exist_ok=True)
     joblib.dump(model, base / "final_model.pkl"); joblib.dump(le_g,  base / "le_gender.pkl")
@@ -399,7 +403,14 @@ JSON:"""
 
 
 # ── Shared prediction logic ────────────────────────────────────
+MIN_START_AGE = 16  # in the data nearly everyone has at least 18 years before their career
+
+
 def run_prediction(age, yoe, gender, education, job_title):
+    if age - yoe < MIN_START_AGE:
+        st.warning(f"{yoe} years of experience at age {age} would mean starting work at {age - yoe}. "
+                   "Lower the experience or raise the age.")
+        return
     try:
         g_enc   = le_gender.transform([gender])[0]
         edu_enc = le_education.transform([education])[0]
@@ -413,19 +424,19 @@ def run_prediction(age, yoe, gender, education, job_title):
     margin    = meta["test_mae"]
     low       = max(predicted - margin, 0)
     high      = predicted + margin
-    pct       = min(max((predicted - meta["salary_min"]) / (meta["salary_max"] - meta["salary_min"]), 0), 1) * 100
+    pct       = min(max(int(np.searchsorted(meta["salary_percentiles"], predicted)), 1), 99)
 
     st.markdown(f"""
     <div class="result-box">
       <div class="result-label">Estimated Annual Salary</div>
-      <div class="result-salary">{predicted:,.0f} EGP</div>
+      <div class="result-salary">${predicted:,.0f}</div>
       <div class="result-range">
-        Confidence range &nbsp;·&nbsp; {low:,.0f} – {high:,.0f} EGP
+        Give or take the average error &nbsp;·&nbsp; ${low:,.0f} – ${high:,.0f}
       </div>
       <div class="result-bar-bg">
-        <div class="result-bar-fill" style="width:{pct:.1f}%"></div>
+        <div class="result-bar-fill" style="width:{pct}%"></div>
       </div>
-      <div class="result-range">Percentile in dataset &nbsp;·&nbsp; {pct:.0f}th</div>
+      <div class="result-range">Higher than {pct}% of the salaries in the dataset</div>
     </div>
     """, unsafe_allow_html=True)
 
@@ -493,6 +504,7 @@ with tab_cv:
     st.markdown('<div class="form-section-title">// Upload Resume</div>', unsafe_allow_html=True)
 
     _jobs = sorted(meta["unique_jobs"])
+    CV_WIDGETS = ["cv_age", "cv_yoe", "cv_gender", "cv_edu", "cv_job"]
 
     uploaded = st.file_uploader(
         "Drop your CV here",
@@ -502,19 +514,29 @@ with tab_cv:
     )
 
     # Parse CV only when a new file is uploaded (track by filename)
-    if uploaded and _API_KEY:
+    if uploaded:
         file_id = uploaded.name + str(uploaded.size)
         if st.session_state.get("cv_file_id") != file_id:
             with st.spinner("Reading CV..."):
                 cv_text = extract_text_from_cv(uploaded)
             if cv_text.strip():
-                with st.spinner("Extracting profile with AI..."):
-                    try:
-                        parsed = parse_cv_with_claude(cv_text, _API_KEY, meta)
-                        st.session_state["cv_parsed"]  = parsed
-                        st.session_state["cv_file_id"] = file_id
-                    except Exception as e:
-                        st.error(f"AI extraction error: {e}")
+                parsed = None
+                if _API_KEY:
+                    with st.spinner("Extracting profile with AI..."):
+                        try:
+                            parsed = parse_cv_with_claude(cv_text, _API_KEY, meta)
+                        except Exception as e:
+                            print(f"AI extraction failed, using the built-in reader: {type(e).__name__}")
+                if not isinstance(parsed, dict):
+                    parsed = read_cv(cv_text, meta["unique_jobs"])
+                # A new CV replaces the values the last one left in the form
+                for k in CV_WIDGETS:
+                    st.session_state.pop(k, None)
+                st.session_state["cv_parsed"]  = parsed
+                st.session_state["cv_file_id"] = file_id
+            else:
+                st.session_state.pop("cv_parsed", None)
+                st.warning("No text found in this file. A scanned CV is a picture; upload one with selectable text.")
 
     # Show form if we have parsed data
     if uploaded and st.session_state.get("cv_parsed"):
@@ -529,7 +551,7 @@ with tab_cv:
         for k, label in field_labels.items():
             v = parsed.get(k)
             if v is not None:
-                tags_html += f'<span class="parsed-tag">✓ {label}: {v}</span>'
+                tags_html += f'<span class="parsed-tag">✓ {label}: {escape(str(v))}</span>'
             else:
                 tags_html += f'<span class="parsed-tag" style="opacity:0.4">? {label}: not found</span>'
         st.markdown(f'<div class="parsed-box"><b>Extracted from CV</b><br><br>{tags_html}</div>', unsafe_allow_html=True)
@@ -567,18 +589,16 @@ with tab_cv:
         if st.button("PREDICT SALARY", key="btn_cv"):
             run_prediction(cv_age_in, cv_yoe_in, cv_gender_in, cv_edu_in, cv_job_in)
 
-    elif uploaded and not _API_KEY:
-        st.error("API_KEY not found in .env file.")
     elif not uploaded:
         # Clear parsed state when file is removed
         st.session_state.pop("cv_parsed",  None)
         st.session_state.pop("cv_file_id", None)
-        for k in ["cv_age","cv_yoe","cv_gender","cv_edu","cv_job"]:
+        for k in CV_WIDGETS:
             st.session_state.pop(k, None)
         st.markdown("""
         <div style="text-align:center; padding: 2rem 0; font-family: 'Courier New', monospace; color: #4a7fa5; font-size: 0.82rem; letter-spacing: 0.1em;">
           Upload a PDF, DOCX, or TXT resume.<br><br>
-          AI will extract your profile and pre-fill the form.<br>
+          Your profile is read from it and fills in the form.<br>
           You can review and adjust before predicting.
         </div>
         """, unsafe_allow_html=True)

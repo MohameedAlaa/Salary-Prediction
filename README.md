@@ -113,11 +113,13 @@ Launch the live deployment at **[salary-prediction-app1.streamlit.app](https://s
 ### 1. Manual Profile Mode (`// Manual Input`)
 - Interactive sliders for **Age** and **Years of Experience** constrained to verified training bounds.
 - Selectors for **Gender**, **Education Level**, and all **206 Job Titles**.
-- Real-time salary estimate, `±1 MAE` confidence band, dataset percentile bar, and expandable raw/encoded input table.
+- Real-time salary estimate, `±1 MAE` band, the share of dataset salaries below the estimate, and expandable raw/encoded input table.
+- Refuses impossible careers, such as 23 years of experience at age 20.
 
-### 2. Optional AI Resume Parsing (`// Upload CV`)
+### 2. Resume Parsing (`// Upload CV`)
 - Extracts raw text from uploaded **PDF** (`pypdf`, `PyPDF2`, `pdfplumber`, or `pymupdf`), **DOCX** (`python-docx`), or **TXT** files.
-- Routes structured JSON extraction to your chosen LLM provider based on the `MODEL` prefix configured in `.env`, then pre-fills editable controls so you can review and adjust fields before running XGBoost inference:
+- Works without any key: `cv_reader.py` finds the job title, education, experience, age and gender written in the CV.
+- With a valid key, routes structured JSON extraction to your chosen LLM provider based on the `MODEL` prefix configured in `.env`, then pre-fills editable controls so you can review and adjust fields before running XGBoost inference:
 
 | Provider | Example `MODEL` Value | SDK Used |
 | :--- | :--- | :--- |
@@ -127,7 +129,7 @@ Launch the live deployment at **[salary-prediction-app1.streamlit.app](https://s
 | **Groq** | `groq/llama-3.3-70b-versatile` | `groq` |
 
 > [!TIP]
-> **Manual input works completely offline with zero API keys.** An LLM key is only required if you want to enable the optional CV auto-extraction tab.
+> **Manual input works completely offline with zero API keys.** A key only makes CV reading smarter; if it is missing or rejected, the built-in reader takes over.
 
 ---
 
@@ -135,7 +137,9 @@ Launch the live deployment at **[salary-prediction-app1.streamlit.app](https://s
 
 ```text
 Salary-Prediction/
-├── app.py                     # Streamlit web application (Manual Form + AI CV Parser)
+├── app.py                     # Streamlit web application (Manual Form + CV upload)
+├── cv_reader.py               # Reads the form fields out of a CV without any AI service
+├── test_app.py                # Tests for the app and the CV reader (`python -m pytest`)
 ├── train_and_test.ipynb       # 10-step ML training, EDA, and evaluation notebook
 ├── Train_and_Test.py          # Standalone script version of the training pipeline
 ├── Data.csv                   # Active training dataset (100,000 rows × 6 columns)
@@ -167,7 +171,7 @@ pip install -r requirements.txt
 
 ### 2. (Optional) Configure AI CV Parsing
 
-Create a `.env` file in the repository root **only** if you want to enable the CV upload extraction tab:
+Create a `.env` file in the repository root **only** if you want an AI model to read uploaded CVs:
 
 ```env
 API_KEY=your_provider_api_key_here

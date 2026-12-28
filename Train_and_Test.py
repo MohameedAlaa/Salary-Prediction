@@ -617,6 +617,7 @@ meta = {
     "test_rmse":         round(rmse, 2),
     "test_mae":          round(mae,  2),
     "n_train_rows":      len(df),
+    "salary_percentiles": np.percentile(df["Salary"], range(101)).tolist(),
 }
 
 joblib.dump(final_full,        ARTIFACTS / "final_model.pkl")
