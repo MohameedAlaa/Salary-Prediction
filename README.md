@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="Salary Prediction — Quantitative ML Regression Analytics Banner" width="100%" />
+  <img src="docs/banner.svg" alt="A predicted data scientist salary climbs from $98,100 with no experience to $209,900 after 18 years" width="100%" />
 </p>
 
 <p align="center">
