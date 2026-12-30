@@ -32,7 +32,7 @@ _MAX_TOKENS  = int(os.environ.get("MAX_TOKENS", "300"))
 # ── Page config ────────────────────────────────────────────────
 st.set_page_config(
     page_title="Salary Predictor",
-    page_icon="💰",
+    page_icon=":material/payments:",
     layout="centered",
     initial_sidebar_state="collapsed",
 )
@@ -40,131 +40,52 @@ st.set_page_config(
 # ── CSS ────────────────────────────────────────────────────────
 st.markdown("""
 <style>
-  html, body, [data-testid="stAppViewContainer"] {
-    background-color: #0a0e1a;
-    color: #e0e6f0;
+  /* Pay slip on a desk at night: neutral ink surfaces, one banknote green for the figure that matters. */
+  :root {
+    --page: #141415; --card: #19191b; --raised: #232325; --line: rgba(237,237,237,0.10);
+    --text: #ededed; --text-2: #a1a1a6; --muted: #85858b; --accent: #6fcf97;
   }
-  [data-testid="stAppViewContainer"] {
-    background: linear-gradient(135deg, #0a0e1a 0%, #0d1628 60%, #091422 100%);
-  }
+  [data-testid="stAppViewContainer"] { background: var(--page); color: var(--text); }
   #MainMenu, footer, header { visibility: hidden; }
   [data-testid="stDecoration"] { display: none; }
 
-  .hero { text-align: center; padding: 2.5rem 0 1.5rem; }
-  .hero-title {
-    font-family: 'Courier New', monospace;
-    font-size: 2.4rem; font-weight: 700;
-    letter-spacing: 0.12em; color: #00d4ff;
-    text-shadow: 0 0 24px rgba(0,212,255,0.4); margin: 0;
-  }
-  .hero-sub {
-    font-family: 'Courier New', monospace;
-    font-size: 0.85rem; color: #4a7fa5;
-    letter-spacing: 0.22em; text-transform: uppercase; margin-top: 0.4rem;
-  }
+  .hero { padding: 24px 0 8px; }
+  .hero-title { font-size: 2.25rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.15; color: var(--text); margin: 0; padding: 0; }
+  .hero-sub { font-size: 1rem; line-height: 1.5; color: var(--text-2); margin: 12px 0 0; max-width: 34rem; }
 
-  .metric-row { display: flex; gap: 1rem; margin: 1.6rem 0 2rem; justify-content: center; }
-  .metric-card {
-    background: rgba(0,212,255,0.06); border: 1px solid rgba(0,212,255,0.18);
-    border-radius: 8px; padding: 0.75rem 1.4rem; text-align: center; flex: 1; min-width: 90px;
-  }
-  .metric-label { font-family: 'Courier New', monospace; font-size: 0.68rem; color: #4a7fa5; letter-spacing: 0.15em; text-transform: uppercase; }
-  .metric-value { font-family: 'Courier New', monospace; font-size: 1.25rem; font-weight: 700; color: #00d4ff; margin-top: 0.2rem; }
+  .metric-row { display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 24px 0 32px; }
+  .metric-label { font-size: 0.8125rem; color: var(--muted); }
+  .metric-value { font-size: 1.25rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--text); margin-top: 4px; }
 
-  .form-card {
-    background: rgba(13,22,40,0.7); border: 1px solid rgba(0,212,255,0.15);
-    border-radius: 12px; padding: 2rem 2.2rem; margin-bottom: 1.5rem; backdrop-filter: blur(4px);
-  }
-  .form-section-title {
-    font-family: 'Courier New', monospace; font-size: 0.72rem; color: #00d4ff;
-    letter-spacing: 0.22em; text-transform: uppercase;
-    border-bottom: 1px solid rgba(0,212,255,0.15); padding-bottom: 0.5rem; margin-bottom: 1.2rem;
-  }
-
-  /* Tab styling */
-  .stTabs [data-baseweb="tab-list"] {
-    background: rgba(13,22,40,0.7) !important;
-    border-radius: 8px 8px 0 0 !important;
-    border: 1px solid rgba(0,212,255,0.15) !important;
-    border-bottom: none !important;
-    gap: 0 !important;
-  }
-  .stTabs [data-baseweb="tab"] {
-    font-family: 'Courier New', monospace !important;
-    font-size: 0.78rem !important;
-    letter-spacing: 0.15em !important;
-    text-transform: uppercase !important;
-    color: #4a7fa5 !important;
-    padding: 0.7rem 1.5rem !important;
-    border-radius: 0 !important;
-  }
-  .stTabs [aria-selected="true"] {
-    color: #00d4ff !important;
-    border-bottom: 2px solid #00d4ff !important;
-    background: rgba(0,212,255,0.06) !important;
-  }
-  .stTabs [data-baseweb="tab-panel"] {
-    background: rgba(13,22,40,0.7) !important;
-    border: 1px solid rgba(0,212,255,0.15) !important;
-    border-radius: 0 0 12px 12px !important;
-    padding: 1.8rem 2rem !important;
-  }
-
-  label, .stSelectbox label, .stSlider label, .stNumberInput label {
-    color: #8ab8d4 !important; font-family: 'Courier New', monospace !important;
-    font-size: 0.8rem !important; letter-spacing: 0.08em !important; text-transform: uppercase !important;
-  }
-  .stSelectbox > div > div {
-    background-color: #0f1e35 !important; border: 1px solid rgba(0,212,255,0.25) !important;
-    color: #e0e6f0 !important; border-radius: 6px !important;
-  }
-  [data-testid="stSliderThumb"] { background-color: #00d4ff !important; border: 2px solid #0a0e1a !important; }
-
-  /* File uploader */
-  [data-testid="stFileUploader"] {
-    background: rgba(0,212,255,0.03) !important;
-    border: 1px dashed rgba(0,212,255,0.3) !important;
-    border-radius: 8px !important;
-  }
-  [data-testid="stFileUploader"] label { color: #4a7fa5 !important; }
-
-  /* Parsed fields info box */
-  .parsed-box {
-    background: rgba(0,212,255,0.04); border: 1px solid rgba(0,212,255,0.2);
-    border-radius: 8px; padding: 1rem 1.4rem; margin: 1rem 0;
-    font-family: 'Courier New', monospace; font-size: 0.8rem; color: #8ab8d4;
-  }
-  .parsed-box b { color: #00d4ff; }
-  .parsed-tag {
-    display: inline-block; background: rgba(0,212,255,0.1);
-    border: 1px solid rgba(0,212,255,0.25); border-radius: 4px;
-    padding: 0.15rem 0.5rem; margin: 0.2rem 0.2rem 0 0;
-    font-size: 0.72rem; color: #00d4ff; font-family: 'Courier New', monospace;
-  }
+  .form-section-title { font-size: 1rem; font-weight: 500; color: var(--text); margin-bottom: 12px; }
 
   .stButton > button {
-    width: 100%;
-    background: linear-gradient(90deg, #00a8cc 0%, #00d4ff 100%);
-    color: #0a0e1a; font-family: 'Courier New', monospace; font-weight: 700;
-    font-size: 1rem; letter-spacing: 0.15em; text-transform: uppercase;
-    border: none; border-radius: 8px; padding: 0.8rem; cursor: pointer;
-    transition: all 0.2s ease; box-shadow: 0 0 20px rgba(0,212,255,0.25); margin-top: 0.5rem;
+    width: 100%; min-height: 44px; margin-top: 8px;
+    background: var(--text); color: #171717; border: 1px solid transparent; border-radius: 8px;
+    font-weight: 500; transition: background-color 150ms cubic-bezier(0.22,1,0.36,1), transform 150ms cubic-bezier(0.22,1,0.36,1);
   }
-  .stButton > button:hover { box-shadow: 0 0 32px rgba(0,212,255,0.5); transform: translateY(-1px); }
+  .stButton > button:hover, .stButton > button:focus { background: #ffffff; color: #171717; border-color: transparent; }
+  .stButton > button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .stButton > button:active { transform: scale(0.98); }
 
+  .parsed-box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin: 16px 0; font-size: 0.875rem; }
+  .parsed-box b { display: block; font-weight: 500; margin-bottom: 12px; }
+  .parsed-row { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .parsed-row span:first-child, .parsed-row.missing span { color: var(--muted); }
+
+  /* The result is the pay slip: a paper stub with a perforated edge. */
   .result-box {
-    background: linear-gradient(135deg, rgba(0,212,255,0.08) 0%, rgba(0,168,204,0.12) 100%);
-    border: 1px solid rgba(0,212,255,0.4); border-radius: 12px; padding: 2rem;
-    text-align: center; margin-top: 1.5rem; box-shadow: 0 0 40px rgba(0,212,255,0.08);
+    background: #f7f4ee; color: #1f1b16; border-radius: 0 0 12px 12px; border-top: 2px dashed #b9b0a1;
+    padding: 24px; margin: 24px 0 16px;
   }
-  .result-label { font-family: 'Courier New', monospace; font-size: 0.75rem; color: #4a7fa5; letter-spacing: 0.25em; text-transform: uppercase; }
-  .result-salary { font-family: 'Courier New', monospace; font-size: 3rem; font-weight: 700; color: #00d4ff; text-shadow: 0 0 30px rgba(0,212,255,0.5); margin: 0.3rem 0; line-height: 1; }
-  .result-range { font-family: 'Courier New', monospace; font-size: 0.78rem; color: #4a7fa5; margin-top: 0.5rem; }
-  .result-bar-bg { background: rgba(0,212,255,0.1); border-radius: 4px; height: 6px; margin: 1rem auto; width: 80%; overflow: hidden; }
-  .result-bar-fill { background: linear-gradient(90deg, #00a8cc, #00d4ff); height: 100%; border-radius: 4px; box-shadow: 0 0 8px rgba(0,212,255,0.6); }
+  .result-label { font-size: 0.875rem; color: #5e554a; }
+  .result-salary { font-size: 3rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; color: #1b6b41; margin: 4px 0 16px; }
+  .result-range { font-size: 0.875rem; font-variant-numeric: tabular-nums; color: #5e554a; margin: 8px 0; }
+  .result-bar-bg { background: #e2dacd; border-radius: 4px; height: 8px; overflow: hidden; }
+  .result-bar-fill { background: #1b6b41; height: 100%; }
 
-  .footer { text-align: center; font-family: 'Courier New', monospace; font-size: 0.7rem; color: #253650; letter-spacing: 0.1em; padding: 2rem 0 1rem; }
-  hr { border: none; border-top: 1px solid rgba(0,212,255,0.1); margin: 1.5rem 0; }
+  .empty-note { padding: 16px 0; color: var(--text-2); font-size: 0.875rem; line-height: 1.6; }
+  .footer { font-size: 0.8125rem; color: var(--muted); padding: 32px 0 16px; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -428,10 +349,10 @@ def run_prediction(age, yoe, gender, education, job_title):
 
     st.markdown(f"""
     <div class="result-box">
-      <div class="result-label">Estimated Annual Salary</div>
+      <div class="result-label">Estimated yearly salary</div>
       <div class="result-salary">${predicted:,.0f}</div>
       <div class="result-range">
-        Give or take the average error &nbsp;·&nbsp; ${low:,.0f} – ${high:,.0f}
+        ${low:,.0f} to ${high:,.0f}, give or take the average error
       </div>
       <div class="result-bar-bg">
         <div class="result-bar-fill" style="width:{pct}%"></div>
@@ -458,23 +379,23 @@ def run_prediction(age, yoe, gender, education, job_title):
 # ── Hero ───────────────────────────────────────────────────────
 st.markdown("""
 <div class="hero">
-  <p class="hero-sub">AI-Powered Estimation</p>
-  <h1 class="hero-title">SALARY PREDICTOR</h1>
+  <h1 class="hero-title">Salary Predictor</h1>
+  <p class="hero-sub">Estimate a yearly salary from age, experience, education and job title, or let your CV fill the form</p>
 </div>
 """, unsafe_allow_html=True)
 
 st.markdown(f"""
 <div class="metric-row">
-  <div class="metric-card"><div class="metric-label">Model R²</div><div class="metric-value">{meta['test_r2']:.3f}</div></div>
-  <div class="metric-card"><div class="metric-label">Avg Error</div><div class="metric-value">${meta['test_mae']:,.0f}</div></div>
-  <div class="metric-card"><div class="metric-label">RMSE</div><div class="metric-value">${meta['test_rmse']:,.0f}</div></div>
-  <div class="metric-card"><div class="metric-label">Training Rows</div><div class="metric-value">{meta['n_train_rows']:,}</div></div>
+  <div class="metric"><div class="metric-label">Model R²</div><div class="metric-value">{meta['test_r2']:.3f}</div></div>
+  <div class="metric"><div class="metric-label">Average error</div><div class="metric-value">${meta['test_mae']:,.0f}</div></div>
+  <div class="metric"><div class="metric-label">RMSE</div><div class="metric-value">${meta['test_rmse']:,.0f}</div></div>
+  <div class="metric"><div class="metric-label">Training rows</div><div class="metric-value">{meta['n_train_rows']:,}</div></div>
 </div>
 """, unsafe_allow_html=True)
 
 
 # ── Tabs ───────────────────────────────────────────────────────
-tab_manual, tab_cv = st.tabs(["// Manual Input", "// Upload CV"])
+tab_manual, tab_cv = st.tabs(["Fill the form", "Upload a CV"])
 
 
 # ── TAB 1: Manual ──────────────────────────────────────────────
@@ -495,13 +416,13 @@ with tab_manual:
     _default_idx = _jobs.index("Software Engineer") if "Software Engineer" in _jobs else 0
     job_title = st.selectbox("Job Title", options=_jobs, index=_default_idx, key="m_job")
 
-    if st.button("PREDICT SALARY", key="btn_manual"):
+    if st.button("Estimate salary", key="btn_manual"):
         run_prediction(age, yoe, gender, education, job_title)
 
 
 # ── TAB 2: CV Upload ───────────────────────────────────────────
 with tab_cv:
-    st.markdown('<div class="form-section-title">// Upload Resume</div>', unsafe_allow_html=True)
+    st.markdown('<div class="form-section-title">Upload your CV</div>', unsafe_allow_html=True)
 
     _jobs = sorted(meta["unique_jobs"])
     CV_WIDGETS = ["cv_age", "cv_yoe", "cv_gender", "cv_edu", "cv_job"]
@@ -517,12 +438,12 @@ with tab_cv:
     if uploaded:
         file_id = uploaded.name + str(uploaded.size)
         if st.session_state.get("cv_file_id") != file_id:
-            with st.spinner("Reading CV..."):
+            with st.spinner("Reading CV…"):
                 cv_text = extract_text_from_cv(uploaded)
             if cv_text.strip():
                 parsed = None
                 if _API_KEY:
-                    with st.spinner("Extracting profile with AI..."):
+                    with st.spinner("Reading your profile…"):
                         try:
                             parsed = parse_cv_with_claude(cv_text, _API_KEY, meta)
                         except Exception as e:
@@ -551,11 +472,11 @@ with tab_cv:
         for k, label in field_labels.items():
             v = parsed.get(k)
             if v is not None:
-                tags_html += f'<span class="parsed-tag">✓ {label}: {escape(str(v))}</span>'
+                tags_html += f'<div class="parsed-row"><span>{label}</span><span>{escape(str(v))}</span></div>'
             else:
-                tags_html += f'<span class="parsed-tag" style="opacity:0.4">? {label}: not found</span>'
-        st.markdown(f'<div class="parsed-box"><b>Extracted from CV</b><br><br>{tags_html}</div>', unsafe_allow_html=True)
-        st.markdown('<div class="form-section-title" style="margin-top:1.2rem">// Confirm or Adjust</div>', unsafe_allow_html=True)
+                tags_html += f'<div class="parsed-row missing"><span>{label}</span><span>Not found</span></div>'
+        st.markdown(f'<div class="parsed-box"><b>Read from your CV</b>{tags_html}</div>', unsafe_allow_html=True)
+        st.markdown('<div class="form-section-title">Check what was read</div>', unsafe_allow_html=True)
 
         # Resolve defaults from parsed values
         cv_age = max(meta["age_min"], min(meta["age_max"], int(parsed["age"] if parsed.get("age") is not None else 30)))
@@ -586,7 +507,7 @@ with tab_cv:
 
         cv_job_in = st.selectbox("Job Title", options=_jobs, key="cv_job")
 
-        if st.button("PREDICT SALARY", key="btn_cv"):
+        if st.button("Estimate salary", key="btn_cv"):
             run_prediction(cv_age_in, cv_yoe_in, cv_gender_in, cv_edu_in, cv_job_in)
 
     elif not uploaded:
@@ -596,10 +517,8 @@ with tab_cv:
         for k in CV_WIDGETS:
             st.session_state.pop(k, None)
         st.markdown("""
-        <div style="text-align:center; padding: 2rem 0; font-family: 'Courier New', monospace; color: #4a7fa5; font-size: 0.82rem; letter-spacing: 0.1em;">
-          Upload a PDF, DOCX, or TXT resume.<br><br>
-          Your profile is read from it and fills in the form.<br>
-          You can review and adjust before predicting.
+        <div class="empty-note">
+          Upload a PDF, DOCX or TXT file. Your profile is read from it and fills in the form, and you can correct anything before the estimate.
         </div>
         """, unsafe_allow_html=True)
 
